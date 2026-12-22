@@ -105,7 +105,7 @@
       </div>
     </section>
 
-    <!-- Class Tabs & Set Cards -->
+    <!-- Class Tabs & Two-Option Section (English For Today / Grammar) -->
     <section id="tracks" class="space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="bg-white/90 p-1.5 rounded-2xl border border-slate-200 inline-flex shadow-xs">
@@ -117,11 +117,11 @@
           </button>
         </div>
         <span class="text-xs font-bold text-slate-500 bg-white px-3 py-1.5 rounded-full border border-slate-200 bengali">
-          সেট-ভিত্তিক শিট + গেম প্যাক
+          English For Today • Grammar
         </span>
       </div>
 
-      <div id="trackCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      <div id="trackCards" class="space-y-4"></div>
     </section>
 
     <!-- Interactive Reordering Mini-Game -->
@@ -137,174 +137,4 @@
       </div>
 
       <div id="pickedBox" class="min-h-[78px] p-4 rounded-2xl bg-indigo-50/70 border-2 border-dashed border-indigo-300 flex flex-wrap gap-2 items-center"></div>
-      <div id="poolBox" class="min-h-[72px] p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap gap-2 items-center"></div>
-      <div id="gameMsg" class="hidden rounded-2xl p-3.5 text-sm font-bold bengali"></div>
-
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex gap-2">
-          <button onclick="resetGame()" class="tile-3d px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm bengali">
-            রিসেট
-          </button>
-          <button onclick="nextGameQ()" class="tile-3d px-4 py-2.5 rounded-xl bg-sky-100 text-sky-800 font-bold text-sm bengali">
-            পরের বাক্য
-          </button>
-        </div>
-        <button onclick="checkGame()" class="btn-3d-emerald px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm bengali">
-          <i class="fa-solid fa-check-circle mr-1"></i> যাচাই করো
-        </button>
-      </div>
-    </section>
-
-    <!-- Merit Board & Payment Verification -->
-    <section id="enroll" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-      <div class="bg-white rounded-3xl p-6 shadow-sm border border-sky-100 space-y-3">
-        <h2 class="text-lg font-extrabold text-slate-900 bengali flex items-center gap-2">
-          <i class="fa-solid fa-trophy text-amber-500"></i> সাপ্তাহিক মেরিট বোর্ড (ডেমো)
-        </h2>
-        <div class="overflow-x-auto">
-          <table class="w-full text-sm text-left">
-            <thead>
-              <tr class="border-b border-slate-200 text-slate-500">
-                <th class="py-2">রোল</th>
-                <th class="py-2">শ্রেণি</th>
-                <th class="py-2">স্কোর</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100 font-semibold">
-              <tr><td class="py-2.5">AA-501</td><td>৫ম</td><td><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs">১৯/২০</span></td></tr>
-              <tr><td class="py-2.5">AA-603</td><td>৬ষ্ঠ</td><td><span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 text-xs">১৮/২০</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-3xl p-6 shadow-sm border border-emerald-100 space-y-3">
-        <h2 class="text-lg font-extrabold text-slate-900 bengali flex items-center gap-2">
-          <i class="fa-solid fa-shield-check text-emerald-600"></i> বিকাশ / নগদ পেমেন্ট যাচাই
-        </h2>
-        <p class="text-sm text-slate-600 bengali">
-          Send Money করে <strong>TrxID</strong> সংরক্ষণ করুন এবং Google Form-এ জমা দিন। যাচাইয়ের পর প্রাইভেট ব্যাচ গ্রুপে শিট ও গেম প্যাক পাবেন।
-        </p>
-        <div class="flex flex-wrap gap-2.5 pt-1">
-          <a href="https://docs.google.com/forms" target="_blank" rel="noopener" class="tile-3d px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-bold text-sm bengali">
-            Google Form খুলুন
-          </a>
-          <a href="https://wa.me/8801000000000" target="_blank" rel="noopener" class="btn-3d-emerald px-4 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm bengali">
-            WhatsApp সাপোর্ট
-          </a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <script>
-    const tracks = {
-      c5: [
-        { badge: 'Set 1', title: 'English for Today', desc: 'প্যাসেজ ও ৩-বাক্যের উত্তর', color: 'from-indigo-500 to-blue-500' },
-        { badge: 'Set 2', title: 'Parts of Speech', desc: 'চেনার নিয়ম ও সেট-ভিত্তিক শিট', color: 'from-emerald-500 to-teal-500' },
-        { badge: 'Set 3', title: 'Right Form of Verb', desc: 'টেন্স ও সাবজেক্ট-ভার্ব অনুশীলন', color: 'from-amber-500 to-orange-500' },
-        { badge: 'Set 4', title: 'MCQ Game Pack', desc: 'ইন্টারঅ্যাক্টিভ প্র্যাকটিস রাউন্ড', color: 'from-purple-500 to-indigo-500' }
-      ],
-      c6: [
-        { badge: 'Set 1', title: 'English for Today', desc: 'অধ্যায়ভিত্তিক সারসংক্ষেপ ও অর্থ', color: 'from-sky-500 to-indigo-500' },
-        { badge: 'Set 2', title: 'Grammar Sets', desc: 'বাক্য গঠন ও নিয়মাবলি', color: 'from-teal-500 to-emerald-500' },
-        { badge: 'Set 3', title: 'Verb Drills', desc: 'Right Form of the Verb সেট', color: 'from-rose-500 to-amber-500' },
-        { badge: 'Set 4', title: 'Model Tests', desc: 'সাপ্তাহিক মূল্যায়ন ও র‍্যাংক', color: 'from-indigo-500 to-purple-500' }
-      ]
-    };
-
-    const gameBank = [
-      { target: ['Naima', 'and', 'Masuk', 'were', 'twins.'], tip: 'Naima and Masuk were twins.' },
-      { target: ['She', 'reads', 'books', 'every', 'day.'], tip: 'She reads books every day.' }
-    ];
-
-    let xp = 0, soundOn = true, gIdx = 0, pool = [], picked = [];
-
-    function beep(freq = 540) {
-      if (!soundOn) return;
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const o = ctx.createOscillator();
-        const g = ctx.createGain();
-        o.frequency.value = freq;
-        g.gain.value = 0.08;
-        o.connect(g); g.connect(ctx.destination);
-        o.start(); o.stop(ctx.currentTime + 0.12);
-      } catch (_) {}
-    }
-
-    function toggleSound() {
-      soundOn = !soundOn;
-      document.getElementById('soundIco').className = soundOn ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark text-slate-400';
-    }
-
-    function setTrack(key) {
-      const b5 = document.getElementById('btnC5');
-      const b6 = document.getElementById('btnC6');
-      b5.className = key === 'c5'
-        ? 'px-5 py-2.5 rounded-xl font-bold text-sm bg-indigo-600 text-white bengali'
-        : 'px-5 py-2.5 rounded-xl font-bold text-sm text-slate-600 hover:text-slate-900 bengali';
-      b6.className = key === 'c6'
-        ? 'px-5 py-2.5 rounded-xl font-bold text-sm bg-indigo-600 text-white bengali'
-        : 'px-5 py-2.5 rounded-xl font-bold text-sm text-slate-600 hover:text-slate-900 bengali';
-
-      document.getElementById('trackCards').innerHTML = tracks[key].map(c => `
-        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold text-white bg-gradient-to-r ${c.color}">${c.badge}</span>
-            <i class="fa-solid fa-arrow-right text-slate-300 text-xs"></i>
-          </div>
-          <h3 class="font-extrabold text-slate-900">${c.title}</h3>
-          <p class="text-xs text-slate-500 bengali">${c.desc}</p>
-        </div>
-      `).join('');
-    }
-
-    function initGame() {
-      const words = [...gameBank[gIdx].target];
-      pool = words.map((w, i) => ({ id: i, w })).sort(() => Math.random() - 0.5);
-      picked = [];
-      document.getElementById('qCounter').textContent = `প্রশ্ন ${gIdx + 1} / ${gameBank.length}`;
-      document.getElementById('gameMsg').classList.add('hidden');
-      renderGame();
-    }
-
-    function renderGame() {
-      const pBox = document.getElementById('pickedBox');
-      const rBox = document.getElementById('poolBox');
-      pBox.innerHTML = picked.length
-        ? picked.map((t, i) => `<button onclick="unpick(${i})" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white font-bold text-sm shadow">${t.w}</button>`).join('')
-        : `<span class="text-xs text-slate-400 bengali">নিচের শব্দগুলোতে ক্লিক করে বাক্য সাজাও...</span>`;
-      rBox.innerHTML = pool.map((t, i) => `<button onclick="pick(${i})" class="tile-3d px-3.5 py-2 rounded-xl bg-white border border-slate-200 font-bold text-sm text-slate-800">${t.w}</button>`).join('');
-    }
-
-    function pick(i) { beep(560); picked.push(pool.splice(i, 1)[0]); renderGame(); }
-    function unpick(i) { beep(390); pool.push(picked.splice(i, 1)[0]); renderGame(); }
-    function resetGame() { initGame(); }
-    function nextGameQ() { gIdx = (gIdx + 1) % gameBank.length; initGame(); }
-
-    function checkGame() {
-      const msg = document.getElementById('gameMsg');
-      const ans = picked.map(t => t.w).join(' ');
-      const target = gameBank[gIdx].target.join(' ');
-      msg.classList.remove('hidden');
-      if (ans === target) {
-        beep(784);
-        xp += 20;
-        document.getElementById('xpVal').textContent = `${xp} XP`;
-        msg.className = 'rounded-2xl p-3.5 text-sm font-bold bengali bg-emerald-50 text-emerald-800 border border-emerald-200';
-        msg.textContent = `দারুণ! সঠিক বাক্য: ${target} (+20 XP)`;
-        if (window.confetti) confetti({ particleCount: 55, spread: 60, origin: { y: 0.7 } });
-      } else {
-        beep(220);
-        msg.className = 'rounded-2xl p-3.5 text-sm font-bold bengali bg-rose-50 text-rose-800 border border-rose-200';
-        msg.textContent = `আবার চেষ্টা করো। সঠিক রূপ: ${gameBank[gIdx].tip}`;
-      }
-    }
-
-    setTrack('c5');
-    initGame();
-  </script>
-</body>
-</html>
+      <div id="poolBox" class="min-h-[72px] p-4 rounded-2xl bg-slate-5
